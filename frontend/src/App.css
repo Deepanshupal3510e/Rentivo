@@ -1,0 +1,17 @@
+:root {
+  /* Brand */
+  --color-primary: #111827;
+  --color-accent: #7C3AED;
+
+  /* Backgrounds */
+  --color-background: #FAFAFA;
+  --color-card: #FFFFFF;
+
+  /* Text */
+  --color-text: #111827;
+  --color-muted: #6B7280;
+
+  /* CTA */
+  --color-cta: #7C3AED;
+  --color-cta-hover: #6D28D9;
+}
