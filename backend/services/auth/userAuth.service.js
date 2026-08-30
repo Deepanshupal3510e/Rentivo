@@ -130,7 +130,7 @@ export const login = async ({ email, password }) => {
             }
         })
 
-        const token = await jwt.sign({
+        const token = jwt.sign({
             name: user.name,
             email,
             phone: user?.phone,

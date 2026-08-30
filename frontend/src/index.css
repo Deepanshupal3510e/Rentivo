@@ -55,6 +55,18 @@
   background-color: #F3F4F6 !important;
 }
 
+
+.bordered-button {
+  background-color: transparent !important;
+  border: 1px solid #6D28D9 !important;
+  color: #6D28D9 !important;
+}
+
+.bordered-button:hover{
+  background-color:#6D28D9 !important ;
+  color: #E5E7EB !important;
+}
+
 .border-primary {
   border-color: #111827 !important;
 }

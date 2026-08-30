@@ -1,7 +1,4 @@
-import fs from "fs";
-import logo from "./brand_logo.png";
-
-const logoBase64 = fs.readFileSync(logo).toString("base64");
+const logo = "https://rentivo-wine.vercel.app/brand_logo.png"
 
 export const forgotPasswordTemplate = ({ name, otp , expireMinutes}) => {
   return `
@@ -134,7 +131,7 @@ export const welcomeEmailTemplate = ({ name }) => {
           <td align="center" style="padding:35px 30px 25px;">
 
             <img
-              src="data:image/png;base64,${logoBase64}"
+              src="${logo}"
               alt="Rentivo"
               width="150"
               style="
@@ -190,7 +187,7 @@ export const welcomeEmailTemplate = ({ name }) => {
                   "
                 >
                   <a
-                    href="https://your-rentivo-domain.com"
+                    href="https://rentivo-wine.vercel.app"
                     style="
                       display:inline-block;
                       padding:14px 28px;

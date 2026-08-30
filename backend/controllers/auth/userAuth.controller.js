@@ -1,5 +1,5 @@
 import { success } from "zod"
-import { registerUser, sendRegistrationOtp, verifyOtp } from "../../services/auth/userAuth.service.js"
+import { login, registerUser, sendRegistrationOtp, verifyOtp } from "../../services/auth/userAuth.service.js"
 
 
 
@@ -59,6 +59,62 @@ export const handleSendEmailVerificationOtp = async (req, res, next) => {
             expiresIn: otpRes?.expiresIn
         })
 
+    } catch (error) {
+        next(error)
+    }
+}
+
+export const handleUserLogin = async (req, res, next) => {
+    try {
+        const { email, password, isRemeber } = req.validatedData
+
+        const loginRes = await login({ email, password })
+
+        if (loginRes?.error) {
+            return res.status(400).json({
+                message: loginRes?.message || "Unalbe to login",
+                error: true,
+                success: false
+            })
+        }
+
+        const cookieOptions = {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax"
+        };
+
+        if (isRemeber) {
+            cookieOptions.maxAge = 7 * 24 * 60 * 60 * 1000;
+        }
+
+        res.cookie("userAuth", loginRes?.token, cookieOptions);
+
+        return res.status(200).json({
+            message: "Login succesfully",
+            error: false,
+            success: true,
+            user: loginRes?.user
+        })
+
+    } catch (error) {
+        next(error)
+    }
+}
+
+export const handleLogOut = async (req, res, next) => {
+    try {
+        res.clearCookie("userAuth",{
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax"
+        })
+
+        return res.status(200).json({
+            message : "Logout succesfull",
+            error : false,
+            success : true
+        })
     } catch (error) {
         next(error)
     }
