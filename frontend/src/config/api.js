@@ -5,7 +5,8 @@ const api = {
         sendRegisterOtp : base_url + "/auth/user/verify-email",
         register : base_url + "/auth/user/register",
         login : base_url + "/auth/user/login",
-        logout : base_url + "/auth/user/logout"
+        logout : base_url + "/auth/user/logout",
+        details : base_url + "/auth/user/details",
     }
 }
 

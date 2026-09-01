@@ -1,10 +1,12 @@
 
-import express from "express"
+import express, { urlencoded } from "express"
 import sendEmail from "./config/mailSender/sendEmail.js"
 import { configDotenv } from "dotenv"
 import "./config/connectDB.js"
 import { handleError } from "./middlewares/handleError.js"
 import appRouter from "./routes/app.Routes.js"
+import cors from "cors"
+import cookieParser from "cookie-parser"
 
 configDotenv()
 
@@ -12,9 +14,33 @@ configDotenv()
 const app = express()
 
 
-app.get("/" , (req , res) => {
+
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://rentivo-wine.vercel.app",
+];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+  })
+);
+
+app.use(express.json({}))
+app.use(urlencoded({ extended: false }))
+app.use(cookieParser());
+
+app.get("/", (req, res) => {
     res.status(200).json({
-        message : "Welcome to rentivo server"
+        message: "Welcome to rentivo server"
     })
 })
 

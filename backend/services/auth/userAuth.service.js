@@ -4,6 +4,8 @@ import USER from "../../models/user/user.model.js"
 import { generateOtp } from "../../helpers/generateOtp.js"
 import sendEmail from "../../config/mailSender/sendEmail.js"
 import jwt from "jsonwebtoken"
+import bcrypt from "bcryptjs"
+import mongoose from "mongoose"
 
 
 
@@ -22,7 +24,7 @@ export const registerUser = async ({ name, email, password }) => {
         const hash = bcrypt.hashSync(password.trim(), salt)
 
         const user = await USER.create({
-            name,
+            name: name.toLowerCase(),
             email,
             password: hash,
             isEmailVerified: true
@@ -35,7 +37,7 @@ export const registerUser = async ({ name, email, password }) => {
             email,
             template: "welcome",
             subject: `Welcome ${name || "User"} On Rantivo`,
-            data = { name }
+            data: { name }
         })
 
         return { error: false, success: true, message: "User registered succesfully", user }
@@ -54,11 +56,13 @@ export const verifyOtp = async ({ email, otp }) => {
 
         const searched = await OTP.findOne({ email })
 
+        console.log(searched , "this is searched")
+
         if (!searched) throw new Error("OTP Expired")
 
         const now = new Date()
 
-        if (searched.expiredAt > now) throw new Error("OTP expired")
+        if (searched.expiredAt < now) throw new Error("OTP expired")
 
         if (searched.otp !== otp) throw new Error("Incorrect Otp")
 
@@ -85,7 +89,18 @@ export const sendRegistrationOtp = async ({ email, name }) => {
 
         if (isEmailExist) throw new Error("Account already created With same email")
 
-        const otpResponse = await generateOtp()
+        const isOtpExist = await OTP.findOne({ email })
+
+        if (isOtpExist) {
+            return {
+                error : false,
+                success : true,
+                message : "OTP already sended",
+                resendIn : isOtpExist?.expiredAt
+            }
+        }
+
+        const otpResponse = generateOtp()
 
         if (otpResponse?.error) {
             throw new Error(otpResponse.message || "Unable to generate OTP")
@@ -233,3 +248,18 @@ export const changeAvatar = async ({ email, profilePic }) => {
     }
 }
 
+export const userDetails = async ({userId , email}) => {
+    try {
+        if(!userId.trim()) throw new Error("UserId is required")
+        if(!mongoose.Types.ObjectId.isValid(userId)) throw new Error("Invalid userId")
+        if(!email?.trim()) throw new Error("Email is required")
+
+        const isUser = await USER.findOne({email , _id : userId}).lean()
+
+        if(!isUser) throw new Error("No user found")
+
+        return {error : false , success  :true , message : "User found" , user : isUser}
+    } catch (error) {
+        return {error  : true , success : false , message : error?.message || "Unalbe to get user details"}
+    }
+}

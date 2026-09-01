@@ -1,5 +1,5 @@
 import { success } from "zod"
-import { login, registerUser, sendRegistrationOtp, verifyOtp } from "../../services/auth/userAuth.service.js"
+import { login, registerUser, sendRegistrationOtp, userDetails, verifyOtp } from "../../services/auth/userAuth.service.js"
 
 
 
@@ -49,6 +49,15 @@ export const handleSendEmailVerificationOtp = async (req, res, next) => {
                 message: otpRes?.message || "Unable to send Otp",
                 error: true,
                 success: false
+            })
+        }
+
+        if (otpRes?.resendIn) {
+            return res.status(200).json({
+                message: "Otp already sended",
+                resendIn: otpRes?.resendIn,
+                error: false,
+                success: true
             })
         }
 
@@ -104,17 +113,61 @@ export const handleUserLogin = async (req, res, next) => {
 
 export const handleLogOut = async (req, res, next) => {
     try {
-        res.clearCookie("userAuth",{
+        res.clearCookie("userAuth", {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax"
         })
 
         return res.status(200).json({
-            message : "Logout succesfull",
-            error : false,
-            success : true
+            message: "Logout succesfull",
+            error: false,
+            success: true
         })
+    } catch (error) {
+        next(error)
+    }
+}
+
+export const handleGetUserDetails = async (req, res, next) => {
+    try {
+        const { email, userId } = req.user
+
+        if (!email) {
+            return res.status(400).json({
+                message: "Email is required",
+                error: true,
+                success: false
+            })
+        }
+
+
+        if (!userId) {
+            return res.status(400).json({
+                message: "UserId is required",
+                error: true,
+                success: false
+            })
+        }
+
+
+        const result = await userDetails({ email, userId })
+
+        if (result?.error) {
+            return res.status(400).json({
+                message: result?.error || "Unalbe to get user details",
+                error: true,
+                success: false
+            })
+        }
+
+        return res.status(200).json({
+            message: result?.message || "These are user details",
+            error: false,
+            success: true,
+            user: result?.user
+        })
+
     } catch (error) {
         next(error)
     }

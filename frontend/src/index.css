@@ -39,6 +39,7 @@
 .button-primary {
   background-color: #7C3AED !important;
   color: #FFFFFF !important;
+  cursor: pointer;
 }
 
 .button-primary:hover {
@@ -73,6 +74,9 @@
 
 .border-accent {
   border-color: #7C3AED !important;
+}
+.outline-accent {
+  outline : 2px solid #7C3AED !important;
 }
 
 .text-accent {

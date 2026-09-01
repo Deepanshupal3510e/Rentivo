@@ -83,7 +83,7 @@ export const verifyEmailTemplate = ({ name, otp , expiresin}) => {
             color: #999;
             font-size: 12px;
           ">
-            © ${new Date().getFullYear()} RentMojo. All rights reserved.
+            © ${new Date().getFullYear()} Rentivo. All rights reserved.
           </p>
 
         </div>

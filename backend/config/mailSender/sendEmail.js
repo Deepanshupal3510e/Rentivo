@@ -38,7 +38,7 @@ const sendEmail = async ({
     const html = selectedTemplate(data);
 
     const mail = {
-      from: `"Rent App" <${process.env.MAIL_USER}>`,
+      from: `Rantivo`,
       to: email,
       subject,
       html,

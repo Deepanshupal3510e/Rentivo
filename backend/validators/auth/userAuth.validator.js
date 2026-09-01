@@ -28,5 +28,6 @@ export const userLoginSchema = z.object({
 
 export const emailVerificationSchema = z.object({
   email: verifyEmail,
-  name : z.string("Name is required")
+  name : z.string("Name is required"),
+  password : verifyPassword
 })
