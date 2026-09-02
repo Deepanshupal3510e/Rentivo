@@ -5,6 +5,7 @@ import { useDispatch } from 'react-redux'
 import { toast } from 'sonner'
 import { setUserDetails } from '../../../store/userSlice'
 import { useNavigate } from 'react-router-dom'
+import GoogleAuth from './GoogleAuth'
 
 const LoginFrom = () => {
     const [loading, setLoading] = useState(false)
@@ -114,10 +115,16 @@ const LoginFrom = () => {
             </form>
 
             {/* saprate social login or form  */}
-            <div className='flex justify-center gap-3 items-center mt-10' >
+            <div className='flex justify-center gap-3 items-center mt-5' >
                 <div className='w-[20%]  border-t-2 border-gray-400'></div>
-                <p className='text-sm text-muted'>Continue With</p>
+                <p className='text-sm text-muted'>or</p>
                 <div className='w-[20%]  border-t-2 border-gray-400'></div>
+            </div>
+
+
+            <div className='w-50 mx-auto mt-5'>
+
+            <GoogleAuth />
             </div>
         </div>
     )

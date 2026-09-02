@@ -15,7 +15,7 @@ const Navbar = () => {
 
 
         {user?.email ? <UserProfile user={user} /> :  <div className='flex gap-2  justify-end'>
-            <Link to="/auth/register" className='cursor-pointer px-3 py-1'>
+            <Link to="/auth/register" className='cursor-pointer px-1 text-sm md:text-md md:px-3 py-1'>
                 New to Rentivo ?
             </Link>
             <Link to="/auth/login" className='bordered-button cursor-pointer duration-300  border-2 px-6 py-1 rounded-md'   >

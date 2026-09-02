@@ -54,8 +54,6 @@ export const register = async ({ name, email, password, otp }) => {
     }
 }
 
-
-
 export const handleLogin = async ({ email, password, isRemember }) => {
     try {
 
@@ -75,18 +73,33 @@ export const handleLogin = async ({ email, password, isRemember }) => {
 }
 
 
-
-
 export const handleGetUserDetails = async () => {
     try {
         const res = await Axios(api.auth.details)
 
-        if(res?.data?.success){
-            return {error : false, success : true , message : "These are user details" , user : res?.data?.user}
-        }else{
-            return {error   :true , success : false , message : res?.data?.message || "Unalbe to find user"}
+        if (res?.data?.success) {
+            return { error: false, success: true, message: "These are user details", user: res?.data?.user }
+        } else {
+            return { error: true, success: false, message: res?.data?.message || "Unalbe to find user" }
         }
     } catch (error) {
-        return {error : true, success : false ,message : error?.response?.data?.message || error?.message}
+        return { error: true, success: false, message: error?.response?.data?.message || error?.message }
+    }
+}
+
+export const handleGoogleAuth = async ({ credentials }) => {
+    try {
+        if (!credentials?.trim()) throw new Error("Credentials is required")
+
+        const res = await Axios.post(api.auth.google, { credentials })
+
+
+        if (res?.data?.success) {
+            return { error: false, success: true, message: res?.data?.message || "Google auth done", user: res?.data?.user }
+        } else {
+            return { error: true, success: false, message: res?.data?.message || "Unable to perform google auth " }
+        }
+    } catch (error) {
+        return { error: true, success: false, message: error?.response?.data?.message || error?.message }
     }
 }

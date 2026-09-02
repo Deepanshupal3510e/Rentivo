@@ -1,5 +1,5 @@
 import { success } from "zod"
-import { login, registerUser, sendRegistrationOtp, userDetails, verifyOtp } from "../../services/auth/userAuth.service.js"
+import { googleAuth, login, registerUser, sendRegistrationOtp, userDetails, verifyOtp } from "../../services/auth/userAuth.service.js"
 
 
 
@@ -166,6 +166,51 @@ export const handleGetUserDetails = async (req, res, next) => {
             error: false,
             success: true,
             user: result?.user
+        })
+
+    } catch (error) {
+        next(error)
+    }
+}
+
+export const handleGoogleAuth = async (req, res, next) => {
+    try {
+        const { credentials } = req.body
+
+        if (!credentials?.trim()) {
+            return res.status(400).json({
+                message: "Credentials is required",
+                error: true,
+                success: false
+            })
+        }
+
+        const authResult = await googleAuth({ credentials })
+
+
+        if (authResult?.error) {
+            return res.status(400).json({
+                message: authResult?.message || "Unalbe to login",
+                error: true,
+                success: false
+            })
+        }
+
+        const cookieOptions = {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax"
+        };
+
+  
+
+        res.cookie("userAuth", authResult?.token, cookieOptions);
+
+        return res.status(200).json({
+            message: "Login succesfully",
+            error: false,
+            success: true,
+            user: authResult?.user
         })
 
     } catch (error) {

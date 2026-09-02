@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { sendRegisterData } from '../services/auth.service'
 import { Eye, EyeOff, Loader2 } from "lucide-react"
 import { toast } from 'sonner'
+import GoogleAuth from './GoogleAuth'
 
 const RegisterForm = ({ formData, setFormData, setStep, setExpireIn }) => {
 
@@ -38,9 +39,9 @@ const RegisterForm = ({ formData, setFormData, setStep, setExpireIn }) => {
 
       const registerRes = await sendRegisterData(formData)
 
-      console.log(registerRes , "this is response")
+      console.log(registerRes, "this is response")
 
-      if(registerRes?.error){
+      if (registerRes?.error) {
         setError(registerRes?.errors[0]?.message || registerRes?.message)
       }
 
@@ -146,16 +147,22 @@ const RegisterForm = ({ formData, setFormData, setStep, setExpireIn }) => {
 
           {error && <p className='text-sm font-semibold text-red-500' >{error}</p>}
 
-          <button  disabled={loading} className='h-10 w-full rounded-md button-primary disabled:bg-gray-300 disabled:cursor-not-allowed flex justify-center items-center font-semibold ' >{loading ? <div className='animate-spin' > <Loader2 /> </div> : "Continue"}</button>
+          <button disabled={loading} className='h-10 w-full rounded-md button-primary disabled:bg-gray-300 disabled:cursor-not-allowed flex justify-center items-center font-semibold ' >{loading ? <div className='animate-spin' > <Loader2 /> </div> : "Continue"}</button>
         </div>
 
       </form>
 
       {/* saprate social login or form  */}
-      <div className='flex justify-center gap-3 items-center mt-10' >
+      <div className='flex justify-center gap-3 items-center mt-5' >
         <div className='w-[20%]  border-t-2 border-gray-400'></div>
-        <p className='text-sm text-muted'>Continue With</p>
+        <p className='text-sm text-muted'>or</p>
         <div className='w-[20%]  border-t-2 border-gray-400'></div>
+      </div>
+
+
+      <div className='w-50 mx-auto mt-5'>
+
+        <GoogleAuth />
       </div>
     </div>
   )
