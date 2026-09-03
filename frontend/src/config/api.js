@@ -7,7 +7,9 @@ const api = {
         login: base_url + "/auth/user/login",
         logout: base_url + "/auth/user/logout",
         details: base_url + "/auth/user/details",
-        google: base_url + "/auth/user/google"
+        google: base_url + "/auth/user/google",
+        forgotPassword: base_url + "/auth/user/forgot-password",
+        resetPassword: base_url + "/auth/user/reset-password"
     }
 }
 

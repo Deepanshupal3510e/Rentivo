@@ -2,6 +2,7 @@
 import App from "../App";
 import UserAuth from "../features/Auth/components/UserAuth";
 import Authguard from "../features/Auth/pages/Authguard";
+import ForgotPassword from "../features/Auth/pages/ForgotPassword";
 import Login from "../features/Auth/pages/Login";
 import Register from "../features/Auth/pages/Register";
 import Home from "../features/Home/Home";
@@ -31,7 +32,11 @@ const routes = createBrowserRouter([
                     {
                         path: "register",
                         element: <Register />
-                    }
+                    },
+                    {
+                        path: "forgot-password",
+                        element: <ForgotPassword />
+                    },
                 ]
             }
         ]

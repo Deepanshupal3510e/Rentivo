@@ -28,6 +28,23 @@ export const userLoginSchema = z.object({
 
 export const emailVerificationSchema = z.object({
   email: verifyEmail,
-  name : z.string("Name is required"),
-  password : verifyPassword
+  name: z.string("Name is required"),
+  password: verifyPassword
+})
+
+
+export const forgotPasswordSchema = z.object({
+  email: verifyEmail
+})
+
+
+export const resetPasswordSchema = z.object({
+  email: verifyEmail,
+
+  otp: z
+    .string()
+    .regex(/^\d{4}$/, "OTP must be exactly 4 digits"),
+
+  password: verifyPassword
+
 })

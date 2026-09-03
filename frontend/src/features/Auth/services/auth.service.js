@@ -34,7 +34,6 @@ export const sendRegisterData = async ({ name, email, password }) => {
     }
 }
 
-
 export const register = async ({ name, email, password, otp }) => {
     try {
         if (!name.trim()) throw new error("name is required")
@@ -72,7 +71,6 @@ export const handleLogin = async ({ email, password, isRemember }) => {
     }
 }
 
-
 export const handleGetUserDetails = async () => {
     try {
         const res = await Axios(api.auth.details)
@@ -92,8 +90,6 @@ export const handleGoogleAuth = async ({ credentials }) => {
         if (!credentials?.trim()) throw new Error("Credentials is required")
 
         const res = await Axios.post(api.auth.google, { credentials })
-
-
         if (res?.data?.success) {
             return { error: false, success: true, message: res?.data?.message || "Google auth done", user: res?.data?.user }
         } else {
@@ -101,5 +97,41 @@ export const handleGoogleAuth = async ({ credentials }) => {
         }
     } catch (error) {
         return { error: true, success: false, message: error?.response?.data?.message || error?.message }
+    }
+}
+
+export const handleForgotPassword = async ({ email }) => {
+    try {
+        if (!email?.trim()) throw new Error("Email is required")
+
+        const res = await axios.post(api.auth.forgotPassword, { email })
+
+        if (res?.data?.success) {
+            return { error: false, success: true, message: res?.data?.message, expireIn: res?.data?.expireTime }
+        } else {
+            return { error: true, success: false, message: res?.data?.message }
+        }
+
+    } catch (error) {
+        return { error: true, success: false, errors: error?.response?.data?.errors, message: error?.response?.data?.message || error?.message || "Unable to Send Otp" }
+    }
+}
+
+
+export const handleResetPassword = async ({ email, otp, password }) => {
+    try {
+        if (!email?.trim()) throw new Error("Email is required")
+        if (!password?.trim()) throw new Error("password is required")
+
+        const res = await axios.post(api.auth.resetPassword, { email, password, otp  : otp?.join("")})
+
+        if (res?.data?.success) {
+            return { error: false, success: true, message: res?.data?.message }
+        } else {
+            return { error: true, success: false, message: res?.data?.message }
+        }
+
+    } catch (error) {
+        return { error: true, success: false, errors: error?.response?.data?.errors, message: error?.response?.data?.message || error?.message || "Unable to Reset password" }
     }
 }

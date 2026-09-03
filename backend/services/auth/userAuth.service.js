@@ -65,6 +65,8 @@ export const verifyOtp = async ({ email, otp }) => {
 
         if (searched.expiredAt < now) throw new Error("OTP expired")
 
+            console.log(searched.otp , otp)
+
         if (searched.otp !== otp) throw new Error("Incorrect Otp")
 
         await OTP.findOneAndDelete({ email })
@@ -218,7 +220,14 @@ export const resetPassword = async ({ email, password }) => {
             }
         }, { returnDocument: "after" })
 
-        if (!update) throw new Error("Unable to update password")
+        if (!updated) throw new Error("Unable to update password")
+
+        sendEmail({
+            email,
+            template: "passwordResetSuccess",
+            subject: `Dear ${updated?.name || "User"} password reset done. Rantivo`,
+            data: { name: updated?.name }
+        })
 
         return { error: false, success: true, message: "Password updated" }
 

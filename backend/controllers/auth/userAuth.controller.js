@@ -1,5 +1,5 @@
 import { success } from "zod"
-import { googleAuth, login, registerUser, sendRegistrationOtp, userDetails, verifyOtp } from "../../services/auth/userAuth.service.js"
+import { googleAuth, login, registerUser, resetPassword, sendForgotPasswordOtp, sendRegistrationOtp, userDetails, verifyOtp } from "../../services/auth/userAuth.service.js"
 
 
 
@@ -202,7 +202,7 @@ export const handleGoogleAuth = async (req, res, next) => {
             sameSite: "lax"
         };
 
-  
+
 
         res.cookie("userAuth", authResult?.token, cookieOptions);
 
@@ -211,6 +211,70 @@ export const handleGoogleAuth = async (req, res, next) => {
             error: false,
             success: true,
             user: authResult?.user
+        })
+
+    } catch (error) {
+        next(error)
+    }
+}
+
+export const handleSendForgotPasswordOtp = async (req, res, next) => {
+    try {
+        const { email } = req.validatedData
+
+        const otpRes = await sendForgotPasswordOtp({ email })
+
+        if (otpRes?.error) {
+            return res.status(400).json({
+                message: otpRes?.error || "Unable to send otp",
+                error: true,
+                success: false
+            })
+        }
+
+        return res.status(200).json({
+            message: otpRes?.message || "Otp sended succesfully",
+            error: false,
+            success: true,
+            expireTime: otpRes?.expireTime
+        })
+
+    } catch (error) {
+        next(error)
+    }
+}
+
+
+export const handleResetPasswrod = async (req, res, next) => {
+    try {
+
+        const {otp , email , password} = req.validatedData
+
+        const otpVerify = await verifyOtp({ email, otp })
+
+        if (otpVerify?.error) {
+            return res.status(400).json({
+                message: otpVerify?.message || "Unable to verify Otp",
+                error: true,
+                success: false
+            })
+        }
+
+        const resetRes  = await resetPassword({email , password})
+
+
+        if(resetRes?.error){
+            return res.status(400).json({
+                message : resetRes?.error || "Unable to reset password",
+                error : true,
+                success : false
+            })
+        }
+
+        return res.status(200).json({
+            message : resetRes?.message || "password reset succesfully",
+            error : false,
+            success  : true
         })
 
     } catch (error) {

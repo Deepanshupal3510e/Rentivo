@@ -259,3 +259,238 @@ export const welcomeEmailTemplate = ({ name }) => {
 </html>
   `;
 };
+
+
+export const passwordResetSuccessTemplate = ({ name }) => {
+    return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Reset Successful</title>
+</head>
+
+<body style="
+  margin: 0;
+  padding: 0;
+  background-color: #FAFAFA;
+  font-family: Arial, Helvetica, sans-serif;
+">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0"
+  style="background-color:#FAFAFA; padding:40px 15px;">
+
+  <tr>
+    <td align="center">
+
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"
+        style="
+          max-width:600px;
+          background:#FFFFFF;
+          border-radius:16px;
+          overflow:hidden;
+        ">
+
+        <!-- Logo -->
+        <tr>
+          <td align="center" style="padding:35px 30px 25px;">
+
+            <img
+              src="${logo}"
+              alt="Rentivo"
+              width="150"
+              style="
+                display:block;
+                width:150px;
+                height:auto;
+                border:0;
+              "
+            />
+
+          </td>
+        </tr>
+
+        <!-- Content -->
+        <tr>
+          <td style="padding:40px;">
+
+            <!-- Success Icon -->
+            <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom:20px;">
+              <tr>
+                <td
+                  align="center"
+                  style="
+                    width:50px;
+                    height:50px;
+                    border-radius:50%;
+                    background:#F3E8FF;
+                    color:#7C3AED;
+                    font-size:24px;
+                    font-weight:bold;
+                  "
+                >
+                  ✓
+                </td>
+              </tr>
+            </table>
+
+            <h1 style="
+              margin:0 0 15px;
+              color:#111827;
+              font-size:30px;
+              line-height:1.3;
+            ">
+              Password Reset Successful
+            </h1>
+
+            <p style="
+              margin:0 0 18px;
+              color:#6B7280;
+              font-size:16px;
+              line-height:1.7;
+            ">
+              Hi ${name},
+            </p>
+
+            <p style="
+              margin:0 0 18px;
+              color:#6B7280;
+              font-size:16px;
+              line-height:1.7;
+            ">
+              Your Rentivo account password has been successfully
+              reset.
+            </p>
+
+            <p style="
+              margin:0 0 30px;
+              color:#6B7280;
+              font-size:16px;
+              line-height:1.7;
+            ">
+              You can now use your new password to sign in to your
+              Rentivo account.
+            </p>
+
+            <!-- CTA -->
+            <table cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td
+                  style="
+                    background:#7C3AED;
+                    border-radius:8px;
+                  "
+                >
+                  <a
+                    href="https://rentivo-wine.vercel.app"
+                    style="
+                      display:inline-block;
+                      padding:14px 28px;
+                      color:#FFFFFF;
+                      text-decoration:none;
+                      font-size:15px;
+                      font-weight:600;
+                    "
+                  >
+                    Sign in to Rentivo
+                  </a>
+                </td>
+              </tr>
+            </table>
+
+            <!-- Divider -->
+            <div style="
+              height:1px;
+              background:#F3F4F6;
+              margin:35px 0;
+            "></div>
+
+            <!-- Security Warning -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0"
+              style="
+                background:#FAFAFA;
+                border:1px solid #E5E7EB;
+                border-radius:10px;
+              "
+            >
+              <tr>
+                <td style="padding:20px;">
+
+                  <p style="
+                    margin:0 0 8px;
+                    color:#111827;
+                    font-size:15px;
+                    font-weight:600;
+                  ">
+                    Didn't reset your password?
+                  </p>
+
+                  <p style="
+                    margin:0;
+                    color:#6B7280;
+                    font-size:14px;
+                    line-height:1.6;
+                  ">
+                    If you did not make this change, your account may
+                    have been compromised. Please reset your password
+                    immediately and make sure you choose a strong,
+                    unique password.
+                  </p>
+
+                </td>
+              </tr>
+            </table>
+
+            <p style="
+              margin:25px 0 0;
+              color:#6B7280;
+              font-size:14px;
+              line-height:1.6;
+            ">
+              If you believe someone else accessed your account,
+              please contact our support team.
+            </p>
+
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td align="center"
+            style="
+              padding:25px 30px;
+              background:#FAFAFA;
+            "
+          >
+
+            <p style="
+              margin:0 0 8px;
+              color:#6B7280;
+              font-size:13px;
+            ">
+              © ${new Date().getFullYear()} Rentivo. All rights reserved.
+            </p>
+
+            <p style="
+              margin:0;
+              color:#9CA3AF;
+              font-size:12px;
+            ">
+              Rent what you need. Live without the commitment.
+            </p>
+
+          </td>
+        </tr>
+
+      </table>
+
+    </td>
+  </tr>
+
+</table>
+
+</body>
+</html>
+    `;
+};

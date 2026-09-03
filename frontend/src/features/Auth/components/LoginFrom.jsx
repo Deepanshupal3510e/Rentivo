@@ -6,6 +6,7 @@ import { toast } from 'sonner'
 import { setUserDetails } from '../../../store/userSlice'
 import { useNavigate } from 'react-router-dom'
 import GoogleAuth from './GoogleAuth'
+import {Link} from "react-router-dom"
 
 const LoginFrom = () => {
     const [loading, setLoading] = useState(false)
@@ -49,7 +50,7 @@ const LoginFrom = () => {
         'w-full h-11 px-3 bg-white/5  outline-accent  rounded-lg text-primary placeholder:text-primary/40 transition-all duration-200 hover:border-accent/60 '
 
     return (
-        <div className="w-full max-w-md shadow-2xl rounded-2xl bg-main px-7 py-10">
+        <div className="w-full max-w-md shadow-2xl rounded-2xl bg-main px-7 pt-10 pb-2">
 
             <h1 className="text-3xl font-bold text-center font-arial">
                 Welcome Back
@@ -108,11 +109,14 @@ const LoginFrom = () => {
 
                     <button type="button" className='absolute right-2 top-8 text-sm p-1 cursor-pointer text-muted' onClick={(e) => setShowPassword(!showPassword)} >{showPassword ? <Eye /> : <EyeOff />}</button>
 
+                    
+                    
 
                     <button disabled={loading} className='h-10 w-full rounded-md button-primary disabled:bg-gray-300 disabled:cursor-not-allowed flex justify-center items-center font-semibold ' >{loading ? <div className='animate-spin' > <Loader2 /> </div> : "Continue"}</button>
                 </div>
 
             </form>
+            <Link to="/auth/forgot-password" className='mt-1 text-accent' > Forgot password </Link>
 
             {/* saprate social login or form  */}
             <div className='flex justify-center gap-3 items-center mt-5' >
@@ -126,6 +130,8 @@ const LoginFrom = () => {
 
             <GoogleAuth />
             </div>
+
+            <p className='flex justify-center items-center gap-2 mt-3'>Don't have an account   <Link to="/auth/register" className='mt-1 text-accent' > Sign up</Link> </p>
         </div>
     )
 }

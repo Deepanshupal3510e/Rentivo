@@ -3,6 +3,7 @@ import { sendRegisterData } from '../services/auth.service'
 import { Eye, EyeOff, Loader2 } from "lucide-react"
 import { toast } from 'sonner'
 import GoogleAuth from './GoogleAuth'
+import { Link } from 'react-router-dom'
 
 const RegisterForm = ({ formData, setFormData, setStep, setExpireIn }) => {
 
@@ -164,6 +165,8 @@ const RegisterForm = ({ formData, setFormData, setStep, setExpireIn }) => {
 
         <GoogleAuth />
       </div>
+
+      <p className='flex justify-center items-center gap-2 mt-3'>Already have an account   <Link to="/auth/login" className='mt-1 text-accent' > Sign in</Link> </p>
     </div>
   )
 }
