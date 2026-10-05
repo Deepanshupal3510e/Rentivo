@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 import { configDotenv } from "dotenv";
-import { forgotPasswordTemplate, passwordResetSuccessTemplate, verifyEmailTemplate, welcomeEmailTemplate } from "./emailTemplates.js";
+import { adminPasswordChangedTemplate, adminPasswordResetOtpTemplate, adminPasswordTemplate, adminWelcomeTemplate, forgotPasswordTemplate, passwordResetSuccessTemplate, verifyEmailTemplate, welcomeEmailTemplate } from "./emailTemplates.js";
 
 configDotenv()
 
@@ -20,7 +20,11 @@ const templates = {
   welcome : welcomeEmailTemplate,
   forgotPassword: forgotPasswordTemplate,
   verifyUserEmail : verifyEmailTemplate,
-  passwordResetSuccess : passwordResetSuccessTemplate
+  passwordResetSuccess : passwordResetSuccessTemplate,
+  adminPassword : adminPasswordTemplate,
+  welcomeAdmin : adminWelcomeTemplate,
+  adminPasswordOtpTemplate : adminPasswordResetOtpTemplate,
+  adminPasswordChanged : adminPasswordChangedTemplate
 };
 
 const sendEmail = async ({

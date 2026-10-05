@@ -1,6 +1,6 @@
 export const handleError = ({error , req , res , next}) => {
     try {
-        console.log(error?.message || "No error message")
+        console.log(error?.message || "No error message", error)
 
         res.status(400).json({
             message : error?.message,

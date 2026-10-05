@@ -117,7 +117,6 @@ export const handleForgotPassword = async ({ email }) => {
     }
 }
 
-
 export const handleResetPassword = async ({ email, otp, password }) => {
     try {
         if (!email?.trim()) throw new Error("Email is required")
